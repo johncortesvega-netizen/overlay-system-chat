@@ -2,7 +2,7 @@ import streamlit as st
 from overlays import OVERLAYS
 from skeleton_motor import check
 st.set_page_config(page_title="Overlay System Chat",page_icon="🧶",layout="centered")
-st.markdown("""<style>.stApp{background:radial-gradient(circle at top,#5a0f18,#1a0508 60%);color:#f3e9d2} h1{color:#d4af37!important} .stButton button{background:#2a0a0e;color:#f3e9d2;border:1px solid #c9a227} .banner{border:1px solid #c9a227;padding:10px;text-align:center;border-radius:12px}</style>""",unsafe_allow_html=True)
+st.markdown("""<style>.stApp{background:radial-gradient(circle at top,#5a0f18,#1a0508 60%);color:#f3e9d2} h1{color:#d4af37!important} .stButton button{background:#2a0a0e;color:#f3e9d2;border:1px solid #c9a227} .banner{border:1px solid #c9a227;padding:10px;text-align:center;border-radius:12px}.stMarkdown,.stTextArea,.stButton{text-align:center!important} .stMarkdown p{text-align:center!important}</style>""",unsafe_allow_html=True)
 st.image("assets/header-poster.webp",use_container_width=True)
 st.subheader("Chat Receipts")
 st.caption("Backbone + Skeleton = Overlay System · Keeping truth anchored while exploring.")
