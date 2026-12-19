@@ -28,4 +28,4 @@ if st.button("Measure",type="primary"):
     st.write("**Deviation / inverse hits:**",", ".join(r["inverse_hits"]) or "none found — add receipts")
     st.write("**Receipts needed:** dated source, words, policy, effects")
     st.success("HUMAN DECIDES — never auto-approve")
-st.image('assets/crest-banner.jpg',use_container_width=True)
+st.image('assets/crest-banner.webp',use_container_width=True)
