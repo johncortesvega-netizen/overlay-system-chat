@@ -1,8 +1,14 @@
 RECEIPTS=[
-{"name":"Donald Trump","type":"politician","claim":"Election was stolen","date":"2020-2021","source":"Courts rejected fraud claims","url":"https://www.reuters.com"},
-{"name":"Vladimir Putin","type":"politician","claim":"No invasion of Ukraine","date":"2022","source":"ICC warrant, UN reports","url":"https://www.icc-cpi.int"},
-{"name":"Angela Merkel","type":"politician","claim":"Wir schaffen das","date":"2015","source":"Bundesregierung archive","url":"https://www.bundesregierung.de"},
-{"name":"Orpheus and Eurydice","type":"myth","claim":"Do not look back","date":"ancient","source":"Myth Resolver 50","url":"https://github.com/johncortesvega-netizen/ether-logic-backbone"},
+{"id":"jfk-1961","name":"John F. Kennedy","type":"politician","claim":"ask not what your country can do for you","date":"1961-01-20","source":"JFK Library Inaugural Address","url":"https://www.jfklibrary.org/archives/other-resources/john-f-kennedy-speeches/inaugural-address-19610120","locator":"paragraph And so my fellow Americans","record_status":"in_review","quote_status":"source_checked","claim_status":"unassessed","human_decision":"pending"},
+{"id":"merkel-2015","name":"Angela Merkel","type":"politician","claim":"Wir schaffen das","date":"2015-08-31","source":"German Federal Government interview 2016","url":"https://www.bundesregierung.de/breg-de/aktuelles/-vor-allem-ein-satz-des-anpackens--353854","locator":"retrospective interview","record_status":"in_review","quote_status":"source_checked","claim_status":"unassessed","human_decision":"pending"},
+{"id":"mandela-1964","name":"Nelson Mandela","type":"politician","claim":"all persons will live together","date":"1964-04-20","source":"Nelson Mandela Foundation","url":"https://www.nelsonmandela.org/uploads/files/Nelson_Mandela_Speech_from_the_Dock_2.pdf","locator":"delivered transcript","record_status":"in_review","quote_status":"source_checked","claim_status":"unassessed","human_decision":"pending"},
+{"id":"orpheus","name":"Orpheus and Eurydice","type":"myth","claim":"looks back loses Eurydice","date":"ancient","source":"Britannica Orpheus","url":"https://www.britannica.com/topic/Orpheus-Greek-mythology","locator":"summary Virgil Georgics IV","record_status":"in_review","quote_status":"not_applicable","claim_status":"unassessed","human_decision":"pending","anchor":"Jesus declared"},
 ]
+POLITICIANS=["Donald Trump","Vladimir Putin","Angela Merkel","Emmanuel Macron","Volodymyr Zelenskyy","Xi Jinping","Narendra Modi","Luiz Inacio Lula da Silva","Cyril Ramaphosa","Jacinda Ardern","Winston Churchill","Franklin D. Roosevelt","Nelson Mandela","Mahatma Gandhi","Mikhail Gorbachev","Deng Xiaoping","Margaret Thatcher","Kwame Nkrumah","Sukarno","John F. Kennedy"]
+MYTHS=["Orpheus and Eurydice","Persephone and Hades","Prometheus and fire","Daedalus and Icarus","Pandora jar","Trojan Horse","King Midas","Narcissus and Echo","Odin Yggdrasil","Thor Jormungandr","Death of Balder","Ragnarok","Osiris Isis","Ra Apophis","Ptah creation","Gilgamesh","Inanna descent","Enuma Elish","Churning Ocean","Savitri Satyavan","Rama Sita","Krishna Govardhan","Buddha Mara","Nuwa sky","Change moon","Jingwei sea","Yu floods","Amaterasu cave","Susanoo Orochi","Hare Inaba","Cu Chulainn","Branwen cauldron","Salmon Knowledge","Baba Yaga","Koschei","Kalevala Sampo","Egle Serpents","Anansi wisdom","Mwindo","Sundiata","Noah flood","Popol Vuh","Quetzalcoatl","Hiawatha Peacemaker","Raven light","Maui sun","Maui islands","Sedna","Viracocha","Rainbow Serpent"]
 def find(text):
- t=text.lower(); return [r for r in RECEIPTS if r['name'].lower() in t or any(w in t for w in r['claim'].lower().split() if len(w)>4)]
+ t=text.lower(); out=[]
+ for r in RECEIPTS:
+  if r['claim'].lower() in t: out.append({**r,"match_tier":"exact"})
+  elif r['name'].lower() in t: out.append({**r,"match_tier":"phrase"})
+ return out

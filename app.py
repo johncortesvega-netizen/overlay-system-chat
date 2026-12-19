@@ -34,7 +34,7 @@ if st.button("Measure",type="primary"):
     st.write("**Flag:**",", ".join(r["flags"]) or "none")
     st.write("**Deviation / inverse hits:**",", ".join(r["inverse_hits"]) or "none found — add receipts")
     st.write("**Receipts:**")
-    for r in find(text): st.write(r["name"],r["date"],r["claim"],r["source"],r["url"])
+    for r in find(text): st.write(r["match_tier"],r["name"],r["date"],r["claim"],r["source"],r["locator"],r["quote_status"],r["claim_status"],r["human_decision"],r["url"])
     st.write("Add receipt: dated source, words, policy, effects")
     st.success("HUMAN DECIDES — never auto-approve")
 st.image('assets/crest-banner.webp',use_container_width=True)
