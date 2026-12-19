@@ -2,12 +2,18 @@ import streamlit as st
 from overlays import OVERLAYS
 from skeleton_motor import check
 st.set_page_config(page_title="Overlay System Chat",page_icon="🧶",layout="centered")
-st.markdown("""<style>.stApp{background:radial-gradient(circle at top,#5a0f18,#1a0508 60%);color:#f3e9d2} h1{color:#d4af37!important} .stButton button{background:#2a0a0e;color:#f3e9d2;border:1px solid #c9a227} .banner{border:1px solid #c9a227;padding:10px;text-align:center;border-radius:12px}.stMarkdown,.stTextArea,.stButton{text-align:center!important} .stMarkdown p{text-align:center!important}</style>""",unsafe_allow_html=True)
+st.markdown("""<style>.stApp{background:radial-gradient(circle at top,#5a0f18,#1a0508 60%);color:#f3e9d2} h1{color:#d4af37!important} .stButton button{background:#2a0a0e;color:#f3e9d2;border:1px solid #c9a227} .banner{border:1px solid #c9a227;padding:10px;text-align:center;border-radius:12px}.stMarkdown,.stTextArea,.stButton{text-align:center!important} .stMarkdown p{text-align:center!important}h1,h2,h3{text-align:center!important}</style>""",unsafe_allow_html=True)
 st.image("assets/header-poster.webp",use_container_width=True)
 st.subheader("Chat Receipts")
 st.caption("Backbone + Skeleton = Overlay System · Keeping truth anchored while exploring.")
-if "overlay" not in st.session_state: st.session_state.overlay="Aletheia"
 names=list(OVERLAYS)
+if "started" not in st.session_state:
+ st.markdown("<center><h2>Welcome to the Overlay System</h2><p>Please pick your overlay</p></center>",unsafe_allow_html=True)
+ cols=st.columns(3)
+ for i,n in enumerate(names):
+  if cols[i%3].button(n,use_container_width=True): st.session_state.overlay=n; st.session_state.started=True; st.rerun()
+ st.image("assets/crest-banner.webp",use_container_width=True); st.stop()
+if "overlay" not in st.session_state: st.session_state.overlay="Aletheia"
 covers={"Myth Resolver":"assets/install-myth.webp","Anti-Christ Detector":"assets/install-anti-christ.webp","Democracy Ruler":"assets/install-democracy.webp","Capitalism Stack":"assets/install-capitalism.webp","Communism Check":"assets/install-communism.webp","Aletheia":"assets/install-aletheia.webp"}
 idx=names.index(st.session_state.overlay)
 st.image(covers[st.session_state.overlay],use_container_width=True)
