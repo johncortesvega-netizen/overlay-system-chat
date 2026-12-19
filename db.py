@@ -23,7 +23,7 @@ def db_status(secrets):
     url, key = _config(secrets)
     if not url or not key:
         return None, "Database not connected yet (secrets missing) — local receipts only."
-    rows, err = fetch_table(secrets, "subjects", limit=1)
+    rows, err = fetch_table(secrets, "subjects", limit=100)
     if err:
         return False, f"Database connection failed: {err}"
     rows2,_=fetch_table(secrets,"myths",limit=100); return True, f"Database connected read-only · subjects={len(rows)} myths={len(rows2)} declared, not verified"
