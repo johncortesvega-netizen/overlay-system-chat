@@ -1,6 +1,7 @@
 import streamlit as st
 from overlays import OVERLAYS
 from skeleton_motor import check
+from receipts import find
 st.set_page_config(page_title="Overlay System Chat",page_icon="🧶",layout="centered")
 st.markdown("""<style>.stApp{background:radial-gradient(circle at top,#5a0f18,#1a0508 60%);color:#f3e9d2} h1{color:#d4af37!important} .stButton button{background:#2a0a0e;color:#f3e9d2;border:1px solid #c9a227} .banner{border:1px solid #c9a227;padding:10px;text-align:center;border-radius:12px}.stMarkdown,.stTextArea,.stButton{text-align:center!important} .stMarkdown p{text-align:center!important}h1,h2,h3{text-align:center!important}</style>""",unsafe_allow_html=True)
 st.image("assets/header-poster.webp",use_container_width=True)
@@ -32,6 +33,8 @@ if st.button("Measure",type="primary"):
     st.markdown("### Output card")
     st.write("**Flag:**",", ".join(r["flags"]) or "none")
     st.write("**Deviation / inverse hits:**",", ".join(r["inverse_hits"]) or "none found — add receipts")
-    st.write("**Receipts needed:** dated source, words, policy, effects")
+    st.write("**Receipts:**")
+    for r in find(text): st.write(r["name"],r["date"],r["claim"],r["source"],r["url"])
+    st.write("Add receipt: dated source, words, policy, effects")
     st.success("HUMAN DECIDES — never auto-approve")
 st.image('assets/crest-banner.webp',use_container_width=True)
