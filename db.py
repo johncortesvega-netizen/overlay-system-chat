@@ -26,7 +26,7 @@ def db_status(secrets):
     rows, err = fetch_table(secrets, "subjects", limit=1)
     if err:
         return False, f"Database connection failed: {err}"
-    return True, "Database connected (read-only)."
+    rows2,_=fetch_table(secrets,"myths",limit=100); return True, f"Database connected read-only · subjects={len(rows)} myths={len(rows2)} declared, not verified"
 
 
 def fetch_table(secrets, table, limit=50):
