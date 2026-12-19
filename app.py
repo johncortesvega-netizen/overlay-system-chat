@@ -2,7 +2,7 @@ import streamlit as st
 from overlays import OVERLAYS
 from skeleton_motor import check
 from receipts import find
-from db import db_status
+from db import db_status,fetch_table
 st.set_page_config(page_title="Overlay System Chat",page_icon="🧶",layout="centered")
 st.markdown("""<style>.stApp{background:radial-gradient(circle at top,#5a0f18,#1a0508 60%);color:#f3e9d2} h1{color:#d4af37!important} .stButton button{background:#2a0a0e;color:#f3e9d2;border:1px solid #c9a227} .banner{border:1px solid #c9a227;padding:10px;text-align:center;border-radius:12px}.stMarkdown,.stTextArea,.stButton{text-align:center!important} .stMarkdown p{text-align:center!important}h1,h2,h3{text-align:center!important}</style>""",unsafe_allow_html=True)
 st.image("assets/header-poster.webp",use_container_width=True)
@@ -35,7 +35,8 @@ if st.button("Measure",type="primary"):
     st.write("**Flag:**",", ".join(r["flags"]) or "none")
     st.write("**Deviation / inverse hits:**",", ".join(r["inverse_hits"]) or "none found — add receipts")
     st.write("**Receipts:**")
-    for rec in find(text): st.write(rec.get("match_tier"),rec.get("name"),rec.get("date"),rec.get("claim"),rec.get("source"),rec.get("locator"),rec.get("quote_status"),rec.get("claim_status"),rec.get("human_decision"),rec.get("url"))
+    rows,_=fetch_table(st.secrets,"receipts",100); recs=[{"match_tier":"db","name":r.get("subject_name"),"date":r.get("spoken_at"),"claim":r.get("claim"),"source":"","locator":"","quote_status":r.get("quote_status"),"claim_status":r.get("claim_status"),"human_decision":r.get("human_decision"),"url":""} for r in rows if r.get("claim") and r["claim"].lower() in text.lower()] or find(text)
+    for rec in recs: st.write(rec.get("match_tier"),rec.get("name"),rec.get("date"),rec.get("claim"),rec.get("source"),rec.get("locator"),rec.get("quote_status"),rec.get("claim_status"),rec.get("human_decision"),rec.get("url"))
     st.write("No receipt found does not mean true or false. Add receipt: dated source, words, policy, effects")
     st.success("HUMAN DECIDES — never auto-approve")
 st.caption(db_status(st.secrets)[1])
