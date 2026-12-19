@@ -1,0 +1,19 @@
+name: Revert poster commits
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  revert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+      - name: Revert poster commits
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git revert --no-commit 803f21f8996024322b9a54da0e6aba883fb7f627^..f620d10
+          git commit -m "Revert poster image commits, restore previous assets"
+          git push origin HEAD:main
