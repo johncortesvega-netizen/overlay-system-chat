@@ -35,7 +35,7 @@ if st.button("Measure",type="primary"):
     st.write("**Flag:**",", ".join(r["flags"]) or "none")
     st.write("**Deviation / inverse hits:**",", ".join(r["inverse_hits"]) or "none found — add receipts")
     st.write("**Receipts:**")
-    for r in find(text): st.write(r["match_tier"],r["name"],r["date"],r["claim"],r["source"],r["locator"],r["quote_status"],r["claim_status"],r["human_decision"],r["url"])
+    for rec in find(text): st.write(rec.get("match_tier"),rec.get("name"),rec.get("date"),rec.get("claim"),rec.get("source"),rec.get("locator"),rec.get("quote_status"),rec.get("claim_status"),rec.get("human_decision"),rec.get("url"))
     st.write("Add receipt: dated source, words, policy, effects")
     st.success("HUMAN DECIDES — never auto-approve")
 st.caption(db_status(st.secrets)[1])
