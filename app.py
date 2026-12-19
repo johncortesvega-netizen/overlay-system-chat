@@ -3,7 +3,8 @@ from overlays import OVERLAYS
 from skeleton_motor import check
 st.set_page_config(page_title="Overlay System Chat",page_icon="🧶",layout="centered")
 st.markdown("""<style>.stApp{background:radial-gradient(circle at top,#5a0f18,#1a0508 60%);color:#f3e9d2} h1{color:#d4af37!important} .stButton button{background:#2a0a0e;color:#f3e9d2;border:1px solid #c9a227} .banner{border:1px solid #c9a227;padding:10px;text-align:center;border-radius:12px}</style>""",unsafe_allow_html=True)
-st.title("OVERLAY SYSTEM CHAT")
+st.title("OVERLAY SYSTEM")
+st.subheader("Chat Receipts")
 st.caption("Backbone + Skeleton = Overlay System · Keeping truth anchored while exploring.")
 if "overlay" not in st.session_state: st.session_state.overlay="Aletheia"
 names=list(OVERLAYS)
@@ -27,4 +28,4 @@ if st.button("Measure",type="primary"):
     st.write("**Deviation / inverse hits:**",", ".join(r["inverse_hits"]) or "none found — add receipts")
     st.write("**Receipts needed:** dated source, words, policy, effects")
     st.success("HUMAN DECIDES — never auto-approve")
-st.markdown('<div class="banner">🛡️ Black stallion, red shield · VALOR HONOR LOVE AND INTEGRITY · CORTES VEGA</div>',unsafe_allow_html=True)
+st.image('assets/main-install.webp',use_container_width=True)
