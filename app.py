@@ -73,10 +73,10 @@ if "started" not in st.session_state:
  for i,n in enumerate(names):
   if cols[i%3].button(n,use_container_width=True): st.session_state.overlay=n; st.session_state.started=True; st.rerun()
  st.image("assets/crest-banner.webp",use_container_width=True); st.stop()
-if "overlay" not in st.session_state: st.session_state.overlay="Aletheia"
+if st.session_state.get("overlay") not in OVERLAYS: st.session_state.overlay="Aletheia"
 covers={"Myth Resolver":"assets/install-myth.webp","Anti-Christ Detector":"assets/install-anti-christ.webp","Aletheia":"assets/install-aletheia.webp","Crown & Cross":"assets/install-crown-cross.webp","Pale Horse Protocol":"assets/install-pale-horse.webp","False Shepherd Filter":"assets/install-false-shepherd.webp"}
 idx=names.index(st.session_state.overlay)
-st.image(covers[st.session_state.overlay],use_container_width=True)
+st.image(covers.get(st.session_state.overlay, covers["Aletheia"]),use_container_width=True)
 c1,c2,c3=st.columns([1,2,1])
 if c1.button("◀ Prev"): st.session_state.overlay=names[(idx-1)%len(names)]; st.rerun()
 c2.markdown(f"<center>{idx+1} / {len(names)} · swipe / click next</center>",unsafe_allow_html=True)
