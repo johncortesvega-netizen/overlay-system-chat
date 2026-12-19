@@ -2,13 +2,18 @@ import streamlit as st
 from overlays import OVERLAYS
 from skeleton_motor import check
 st.set_page_config(page_title="Overlay System Chat",page_icon="🧶",layout="centered")
-st.markdown("""<style>.stApp{background:#0b1220;color:#f3e9d2} .banner{border:1px solid #c9a227;padding:10px;text-align:center;border-radius:12px}</style>""",unsafe_allow_html=True)
+st.markdown("""<style>.stApp{background:radial-gradient(circle at top,#5a0f18,#1a0508 60%);color:#f3e9d2} h1{color:#d4af37!important} .stButton button{background:#2a0a0e;color:#f3e9d2;border:1px solid #c9a227} .banner{border:1px solid #c9a227;padding:10px;text-align:center;border-radius:12px}</style>""",unsafe_allow_html=True)
 st.title("OVERLAY SYSTEM CHAT")
 st.caption("Backbone + Skeleton = Overlay System · Keeping truth anchored while exploring.")
-if "overlay" not in st.session_state: st.session_state.overlay="Democracy Ruler"
-cols=st.columns(3)
-for i,name in enumerate(OVERLAYS):
-    if cols[i%3].button(name,use_container_width=True): st.session_state.overlay=name
+if "overlay" not in st.session_state: st.session_state.overlay="Aletheia"
+names=list(OVERLAYS)
+covers={"Myth Resolver":"assets/install-myth.webp","Anti-Christ Detector":"assets/install-anti-christ.webp","Democracy Ruler":"assets/install-democracy.webp","Capitalism Stack":"assets/install-capitalism.webp","Communism Check":"assets/install-communism.webp","Aletheia":"assets/install-aletheia.webp"}
+idx=names.index(st.session_state.overlay)
+st.image(covers[st.session_state.overlay],use_container_width=True)
+c1,c2,c3=st.columns([1,2,1])
+if c1.button("◀ Prev"): st.session_state.overlay=names[(idx-1)%len(names)]; st.rerun()
+c2.markdown(f"<center>{idx+1} / {len(names)} · swipe / click next</center>",unsafe_allow_html=True)
+if c3.button("Next ▶"): st.session_state.overlay=names[(idx+1)%len(names)]; st.rerun()
 o=OVERLAYS[st.session_state.overlay]
 st.subheader(f"{st.session_state.overlay} — {o['tagline']}")
 st.write("**Definition:** "+", ".join(o["definition"]))
