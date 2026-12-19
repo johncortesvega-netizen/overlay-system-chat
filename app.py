@@ -2,6 +2,7 @@ import streamlit as st
 from overlays import OVERLAYS
 from skeleton_motor import check
 from receipts import find
+from db import db_status
 st.set_page_config(page_title="Overlay System Chat",page_icon="🧶",layout="centered")
 st.markdown("""<style>.stApp{background:radial-gradient(circle at top,#5a0f18,#1a0508 60%);color:#f3e9d2} h1{color:#d4af37!important} .stButton button{background:#2a0a0e;color:#f3e9d2;border:1px solid #c9a227} .banner{border:1px solid #c9a227;padding:10px;text-align:center;border-radius:12px}.stMarkdown,.stTextArea,.stButton{text-align:center!important} .stMarkdown p{text-align:center!important}h1,h2,h3{text-align:center!important}</style>""",unsafe_allow_html=True)
 st.image("assets/header-poster.webp",use_container_width=True)
@@ -37,4 +38,5 @@ if st.button("Measure",type="primary"):
     for r in find(text): st.write(r["match_tier"],r["name"],r["date"],r["claim"],r["source"],r["locator"],r["quote_status"],r["claim_status"],r["human_decision"],r["url"])
     st.write("Add receipt: dated source, words, policy, effects")
     st.success("HUMAN DECIDES — never auto-approve")
+st.caption(db_status(st.secrets)[1])
 st.image('assets/crest-banner.webp',use_container_width=True)
