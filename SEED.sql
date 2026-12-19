@@ -18,7 +18,8 @@ insert into subjects(subject_type,display_name,record_status) values
 ('politician','Margaret Thatcher','declared'),
 ('politician','Kwame Nkrumah','declared'),
 ('politician','Sukarno','declared'),
-('politician','John F. Kennedy','declared');
+('politician','John F. Kennedy','declared')
+on conflict do nothing;
 insert into myths(name,record_status) values
 ('Orpheus and Eurydice','declared'),
 ('Persephone and Hades','declared'),
@@ -69,4 +70,5 @@ insert into myths(name,record_status) values
 ('Maui islands','declared'),
 ('Sedna','declared'),
 ('Viracocha','declared'),
-('Rainbow Serpent','declared');
+('Rainbow Serpent','declared')
+on conflict do nothing;
