@@ -16,6 +16,13 @@ def _esc(value):
 def _norm(value):
     return " ".join(str(value or "").lower().split())
 
+def _field(rec,*keys):
+    """DB rows use subject_name/receipt_date/statement; local ledger uses name/date/claim."""
+    for key in keys:
+        if str(rec.get(key) or "").strip():
+            return rec.get(key)
+    return ""
+
 def _dedupe_items(items):
     seen=set(); out=[]
     for item in items or []:
@@ -31,8 +38,10 @@ def _dedupe_receipts(records):
     for rec in records or []:
         if not isinstance(rec,dict):
             continue
-        rid=_norm(rec.get("id")); claim=_norm(rec.get("claim")); name=_norm(rec.get("name"))
-        key=(name,claim) if claim else (name,_norm(rec.get("date")),_norm(rec.get("source")),_norm(rec.get("url")),_norm(rec.get("locator")))
+        rid=_norm(rec.get("id"))
+        claim=_norm(_field(rec,"statement","claim"))
+        name=_norm(_field(rec,"subject_name","name"))
+        key=(name,claim) if claim else (name,_norm(_field(rec,"receipt_date","date")),_norm(rec.get("source")),_norm(_field(rec,"source_url","url")),_norm(rec.get("locator")))
         if not any(key) or key in seen or (rid and rid in seen_ids):
             continue
         seen.add(key)
@@ -49,11 +58,11 @@ def _chips(items,empty,gold=False):
     return "".join(f'<span class="{cls}">{_esc(item)}</span>' for item in items)
 
 def _receipt_row(rec):
-    claimant=_esc(rec.get("name") or "Unnamed")
-    date=_esc(rec.get("date") or "—")
-    statement=_esc(rec.get("claim") or "—")
-    verify=" · ".join(_esc(rec.get(k)) for k in ("type","record_status","quote_status","claim_status","source","locator") if str(rec.get(k) or "").strip()) or "Unverified"
-    url=str(rec.get("url") or "").strip()
+    claimant=_esc(_field(rec,"subject_name","name") or "Unnamed")
+    date=_esc(_field(rec,"receipt_date","date") or "—")
+    statement=_esc(_field(rec,"statement","claim") or "—")
+    verify=" · ".join(_esc(rec.get(k)) for k in ("verification_status","type","record_status","quote_status","claim_status","source","locator") if str(rec.get(k) or "").strip()) or "Unverified"
+    url=str(_field(rec,"source_url","url") or "").strip()
     link=f' <a href="{_esc(url)}" target="_blank" rel="noopener noreferrer">Source ↗</a>' if url.startswith(("http://","https://")) else ""
     return f"<tr><td><strong>{claimant}</strong></td><td>{date}</td><td>{statement}</td><td>{verify}{link}</td></tr>"
 
@@ -78,10 +87,10 @@ st.write("**Definition:** "+", ".join(o["definition"]))
 st.write("**Inverse = flag:** "+", ".join(o["inverse"]))
 st.write("**How:** "+" → ".join(o["how"]))
 text=st.text_area("Claim / statement",value=o["example"],height=120)
-if st.button("Measure",type="primary"):
+if st.button("Measure",use_container_width=True):
     result=check(text,o)
-    rows,_=fetch_table("receipts",limit=500)
-    db_recs=[row for row in rows if _norm(row.get("name")) and _norm(row.get("name")) in _norm(text)]
+    rows,err=fetch_table(st.secrets,"receipts",100)
+    db_recs=[row for row in rows if _norm(_field(row,"subject_name","name")) and _norm(_field(row,"subject_name","name")) in _norm(text)] if rows else []
     raw_recs=db_recs+find(text)
     recs=_dedupe_receipts(raw_recs)
     removed=len(raw_recs)-len(recs)
@@ -100,4 +109,5 @@ if st.button("Measure",type="primary"):
         '</div>'
     )
     st.markdown(card,unsafe_allow_html=True)
-st.info(db_status())
+st.caption(db_status(st.secrets)[1])
+st.image("assets/crest-banner.webp",use_container_width=True)
